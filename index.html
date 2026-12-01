@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1728">
+  <meta name="description"
+    content="Mohamed Faizer Hilma — IT undergraduate and aspiring software developer from Badulla, Sri Lanka.">
+  <meta property="og:title" content="Mohamed Faizer Hilma — Software Developer Portfolio">
+  <meta property="og:description" content="Projects, technical skills, and education of Mohamed Faizer Hilma.">
+
+  <title>Mohamed Faizer Hilma | Portfolio</title>
+
+  <!-- Theme initialization -->
+  <script>
+    (() => {
+      let theme;
+
+      try {
+        theme = localStorage.getItem("portfolio-theme");
+      } catch (_) { }
+
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      document.documentElement.dataset.theme = theme;
+
+      document.querySelector('meta[name="theme-color"]').content =
+        theme === "dark" ? "#0c1728" : "#f4f6f9";
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Minimal hero and profile panel styles -->
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 6vw;
+      min-height: min(780px, calc(100vh - 82px));
+      padding: 10vh 8vw 75px;
+    }
+
+    .hero-copy {
+      width: 100%;
+      max-width: 850px;
+      padding-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(68px, 8vw, 118px);
+      line-height: .95;
+      margin-bottom: 38px;
+    }
+
+    .hero-bottom {
+      justify-content: flex-start;
+    }
+
+    .hero-intro {
+      max-width: 420px;
+    }
+
+    /* PROFILE PANEL */
+    .hero-profile-panel {
+      width: 100%;
+      max-width: 440px;
+      justify-self: end;
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+    }
+
+    .profile-panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font: 9px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .profile-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .profile-number {
+      color: var(--accent);
+      font: 10px var(--mono);
+      padding-top: 3px;
+    }
+
+    .profile-label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font: 8px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .profile-detail h3 {
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(15px, 1.5vw, 19px);
+      font-weight: 500;
+      letter-spacing: -.03em;
+    }
+
+    .profile-panel-footer {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font: 8px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr .8fr;
+        padding-left: 6vw;
+        padding-right: 6vw;
+        gap: 4vw;
+      }
+
+      .hero-profile-panel {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 78px 6vw 74px;
+        gap: 45px;
+      }
+
+      .hero-copy {
+        padding: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(64px, 17vw, 100px);
+        margin-bottom: 27px;
+      }
+
+      .hero-intro {
+        max-width: 250px;
+      }
+
+      .hero-profile-panel {
+        max-width: none;
+        padding: 22px;
+      }
+
+      .profile-detail h3 {
+        font-size: 16px;
+      }
+    }
+  </style>
+
+  <!-- JavaScript -->
+  <script src="script.js?v=minimal-profile-3" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a class="wordmark" href="#top" aria-label="Mohamed Faizer Hilma home">
+      MFH<span>.</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+      aria-label="Open navigation">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#experience">Experience <span>01</span></a>
+      <a href="#about">About <span>02</span></a>
+      <a href="#skills">Skills <span>03</span></a>
+      <a href="#education">Education <span>04</span></a>
+      <a href="#contact">Contact <span>05</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-note">
+        <span class="status-dot"></span>
+        OPEN TO IT INTERNSHIPS
+      </div>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true"
+        title="Switch to light mode">
+        <span class="theme-icon" aria-hidden="true">☼</span>
+      </button>
+    </div>
+
+  </header>
+
+  <main id="main">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+
+      <!-- LEFT: INTRODUCTION -->
+      <div class="hero-copy">
+
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          IT UNDERGRADUATE · BADULLA, SRI LANKA
+        </p>
+
+        <h1 id="hero-title">
+          Mohamed<br>
+          Faizer <em>Hilma.</em>
+        </h1>
+
+        <p class="hero-role">
+          Aspiring Software Developer
+        </p>
+
+        <div class="hero-bottom">
+
+          <p class="hero-intro">
+            I’m an IT undergraduate building a strong foundation in
+            software development, web applications, and databases.
+            Curious about AI and the ideas shaping what comes next.
+          </p>
+
+          <a class="round-link" href="#experience" aria-label="Explore selected work">
+            <span>↓</span>
+          </a>
+
+        </div>
+
+        <!-- CV DOWNLOAD -->
+        <div class="hero-actions">
+
+          <a class="download-button" href="assets/Hilma_Faizer_CV.pdf" download="Hilma_Faizer_CV.pdf"
+            aria-label="Download Mohamed Faizer Hilma CV as PDF">
+
+            <span>Download CV</span>
+            <span class="download-state">PDF</span>
+            <span aria-hidden="true">↓</span>
+
+          </a>
+
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="hero-links">
+
+          <a href="https://github.com/HilmaMF" target="_blank" rel="noopener noreferrer">
+            GITHUB <span>↗</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/hilma-faizer" target="_blank" rel="noopener noreferrer">
+            LINKEDIN <span>↗</span>
+          </a>
+
+          <a href="https://www.hackerrank.com/profile/e2410866" target="_blank" rel="noopener noreferrer">
+            HACKERRANK <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT: DEVELOPER PROFILE PANEL -->
+      <aside class="hero-profile-panel">
+
+        <div class="profile-panel-heading">
+          <span class="eyebrow-line"></span>
+          A LITTLE ABOUT MY WORK
+        </div>
+
+        <div class="profile-detail">
+          <span class="profile-number">01</span>
+          <div>
+            <span class="profile-label">CURRENT FOCUS</span>
+            <h3>Software Development</h3>
+          </div>
+        </div>
+
+        <div class="profile-detail">
+          <span class="profile-number">02</span>
+          <div>
+            <span class="profile-label">INTERESTS</span>
+            <h3>AI & Web Applications</h3>
+          </div>
+        </div>
+
+        <div class="profile-detail">
+          <span class="profile-number">03</span>
+          <div>
+            <span class="profile-label">TECHNOLOGIES</span>
+            <h3>Python · JavaScript · C#</h3>
+          </div>
+        </div>
+
+        <div class="profile-detail">
+          <span class="profile-number">04</span>
+          <div>
+            <span class="profile-label">CAREER GOAL</span>
+            <h3>IT Internship</h3>
+          </div>
+        </div>
+
+        <div class="profile-panel-footer">
+          LEARNING · BUILDING · GROWING
+        </div>
+
+      </aside>
+
+      <div class="hero-index">
+        <span>SCROLL TO EXPLORE</span>
+        <span>01 — 04</span>
+      </div>
+
+    </section>
+
+    <!-- PROJECTS / EXPERIENCE -->
+    <section class="work section-wrap" id="experience" aria-labelledby="work-title">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            ACADEMIC & PROJECT EXPERIENCE
+          </p>
+
+          <h2 id="work-title">Selected <em>work</em></h2>
+        </div>
+
+        <p class="section-note">
+          Academic and project experience putting what I’m learning
+          into practice.
+        </p>
+
+      </div>
+
+      <div class="project-grid">
+
+        <!-- PROJECT 01: BEYOND BADULLA -->
+        <article class="project-card">
+
+          <a class="project-image-link" href="https://github.com/Hilma-MF/BEYOND_BADULLA" target="_blank"
+            rel="noopener noreferrer" aria-label="View Beyond Badulla on GitHub">
+
+            <figure class="project-image">
+              <img src="assets/badulla-planner-preview.svg" alt="Beyond Badulla tourist day-visit planner interface"
+                width="1200" height="760" loading="lazy">
+            </figure>
+
+            <span class="project-image-arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+          <div class="project-card-body">
+
+            <div class="project-card-top">
+              <span>WEB APPLICATION</span>
+              <span>2026</span>
+            </div>
+
+            <h3>Beyond Badulla</h3>
+
+            <p class="project-summary">
+              Developed a web-based tourist day-visit planner to help
+              users discover attractions in Badulla, Sri Lanka.
+            </p>
+
+            <div class="tag-row">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>SQLite</span>
+              <span>GitHub</span>
+            </div>
+
+            <div class="project-card-footer">
+              <span class="project-tool-note">LOCAL TOURISM PLANNER</span>
+
+              <a class="project-link" href="https://github.com/Hilma-MF/BEYOND_BADULLA" target="_blank"
+                rel="noopener noreferrer">
+                VIEW PROJECT <span>↗</span>
+              </a>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- PROJECT 02: ACADEMIC PLANNER -->
+        <article class="project-card">
+
+          <a class="project-image-link" href="https://github.com/Hilma-MF/student-academic-planner" target="_blank"
+            rel="noopener noreferrer" aria-label="View Academic Planner on GitHub">
+
+            <figure class="project-image">
+              <img src="assets/desktop-app-preview.svg" alt="Academic Planner desktop application preview" width="1200"
+                height="760" loading="lazy">
+            </figure>
+
+            <span class="project-image-arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+          <div class="project-card-body">
+
+            <div class="project-card-top">
+              <span>DESKTOP APPLICATION</span>
+              <span>2025</span>
+            </div>
+
+            <h3>Academic Planner</h3>
+
+            <p class="project-summary">
+              Developed a desktop application as part of academic
+              coursework using C# and .NET.
+            </p>
+
+            <div class="tag-row">
+              <span>C#</span>
+              <span>.NET</span>
+              <span>Desktop Development</span>
+            </div>
+
+            <div class="project-card-footer">
+              <span class="project-tool-note">DESKTOP APPLICATION</span>
+
+              <a class="project-link" href="https://github.com/Hilma-MF/student-academic-planner" target="_blank"
+                rel="noopener noreferrer">
+                VIEW PROJECT <span>↗</span>
+              </a>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- PROJECT 03: COVE & COURTYARD -->
+        <article class="project-card">
+
+          <a class="project-image-link" href="https://github.com/Hilma-MF/cove-and-courtyard-hotel-website"
+            target="_blank" rel="noopener noreferrer" aria-label="View Cove and Courtyard Hotel Website on GitHub">
+
+            <figure class="project-image">
+              <img src="assets/hotel-website-preview.svg" alt="Cove and Courtyard responsive hotel website" width="1200"
+                height="760" loading="lazy">
+            </figure>
+
+            <span class="project-image-arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+          <div class="project-card-body">
+
+            <div class="project-card-top">
+              <span>WEB DEVELOPMENT</span>
+              <span>2025</span>
+            </div>
+
+            <h3>Cove & Courtyard</h3>
+
+            <p class="project-summary">
+              Designed and developed a responsive hotel website
+              with a user-friendly interface.
+            </p>
+
+            <div class="tag-row">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Responsive Design</span>
+            </div>
+
+            <div class="project-card-footer">
+              <span class="project-tool-note">HOTEL WEBSITE</span>
+
+              <a class="project-link" href="https://github.com/Hilma-MF/cove-and-courtyard-hotel-website"
+                target="_blank" rel="noopener noreferrer">
+                VIEW PROJECT <span>↗</span>
+              </a>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+
+      <!-- RESEARCH -->
+      <div class="research-note">
+
+        <span class="research-icon">✳</span>
+
+        <div>
+          <h3>Research & analysis</h3>
+          <p>
+            Academic research involving data collection, analysis,
+            evaluation of multiple sources, and structured report writing.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" aria-labelledby="about-title">
+
+      <div class="about-inner">
+
+        <div class="about-mark" aria-hidden="true">
+          <span>H</span>
+          <i>✳</i>
+        </div>
+
+        <div class="about-copy">
+
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            PROFILE
+          </p>
+
+          <h2 id="about-title">Learning by <em>doing.</em></h2>
+
+          <p class="about-lede">
+            Motivated to turn what I learn into useful software
+            and real-world experience.
+          </p>
+
+          <p class="about-body">
+            I’m pursuing studies in Information Technology and
+            Science & Technology, with experience from academic
+            software projects, web development, and database work.
+            I enjoy solving problems, researching new ideas, and
+            learning alongside others. My current interests include
+            software development, artificial intelligence, and
+            emerging technologies.
+          </p>
+
+          <div class="objective">
+            <span>CAREER OBJECTIVE</span>
+            <p>
+              Seeking a General IT Internship to apply my technical
+              knowledge, strengthen my practical software development
+              skills, and contribute to professional projects.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="about-side-note">
+          CURIOUS BY NATURE<br>
+          READY TO LEARN
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills section-wrap" id="skills" aria-labelledby="skills-title">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            TOOLS & TECHNOLOGIES
+          </p>
+
+          <h2 id="skills-title">My working <em>toolkit</em></h2>
+        </div>
+
+        <p class="section-note">
+          Technologies and concepts from my studies and project work.
+        </p>
+
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <span class="skill-number">01</span>
+          <h3>Programming</h3>
+          <div class="tag-row">
+            <span>Python</span>
+            <span>Java</span>
+            <span>JavaScript</span>
+            <span>C#</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <span class="skill-number">02</span>
+          <h3>Web development</h3>
+          <div class="tag-row">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Responsive design</span>
+            <span>Frontend & backend</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <span class="skill-number">03</span>
+          <h3>Frameworks & data</h3>
+          <div class="tag-row">
+            <span>Flask</span>
+            <span>Node.js</span>
+            <span>React.js</span>
+            <span>SQLite</span>
+            <span>MongoDB</span>
+            <span>SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <span class="skill-number">04</span>
+          <h3>Tools & practice</h3>
+          <div class="tag-row">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>VS Code</span>
+            <span>Testing & debugging</span>
+            <span>Research</span>
+            <span>Data analysis</span>
+            <span>Microsoft Office</span>
+            <span>AI tools</span>
+          </div>
+        </div>
+
+        <div class="skill-group skill-group-wide">
+          <span class="skill-number">05</span>
+          <h3>Academic knowledge</h3>
+          <div class="tag-row">
+            <span>Object-oriented programming</span>
+            <span>Data structures & algorithms</span>
+            <span>Database management</span>
+            <span>Software engineering</span>
+            <span>Software quality assurance</span>
+            <span>UI/UX design</span>
+            <span>Networking</span>
+            <span>Operating systems</span>
+            <span>IT project management</span>
+          </div>
+        </div>
+
+        <div class="skill-group skill-group-wide">
+          <span class="skill-number">06</span>
+          <h3>How I work</h3>
+          <div class="tag-row">
+            <span>Analytical thinking</span>
+            <span>Problem-solving</span>
+            <span>Research</span>
+            <span>Communication & teamwork</span>
+            <span>Time management</span>
+            <span>Adaptability</span>
+            <span>Attention to detail</span>
+            <span>Continuous learning</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="education" id="education" aria-labelledby="education-title">
+
+      <div class="education-inner">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span>
+              EDUCATION & CERTIFICATIONS
+            </p>
+
+            <h2 id="education-title">On the <em>way up.</em></h2>
+          </div>
+
+          <p class="section-note">
+            Continuing to build a strong foundation across IT and science.
+          </p>
+
+        </div>
+
+        <div class="education-layout">
+
+          <div class="education-list">
+
+            <article class="education-item">
+              <span class="edu-date">2026 — PRESENT</span>
+              <div>
+                <h3>BSc (Hons) in Science and Technology</h3>
+                <p>Uva Wellassa University, Sri Lanka · Ongoing</p>
+              </div>
+              <span class="edu-status">IN PROGRESS</span>
+            </article>
+
+            <article class="education-item">
+              <span class="edu-date">2024 — PRESENT</span>
+              <div>
+                <h3>Bachelor of Information Technology (External)</h3>
+                <p>University of Moratuwa, Sri Lanka · Ongoing</p>
+              </div>
+              <span class="edu-status">IN PROGRESS</span>
+            </article>
+
+            <article class="education-item">
+              <span class="edu-date">2024 — 2025</span>
+              <div>
+                <h3>Diploma in Information Technology</h3>
+                <p>University of Moratuwa, Sri Lanka · Completed 2025</p>
+              </div>
+              <span class="edu-status">COMPLETED</span>
+            </article>
+
+          </div>
+
+          <!-- CERTIFICATIONS -->
+          <aside class="certifications">
+
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span>
+              CERTIFICATIONS
+            </p>
+
+            <ul>
+
+              <li>
+                <span class="cert-check">↗</span>
+                <div>
+                  <strong>Diploma in Information Technology</strong>
+                  <small>University of Moratuwa · 2025</small>
+                </div>
+              </li>
+              <div class="education-certificate">
+                <p class="certificate-label">MY DIPLOMA CERTIFICATE</p>
+
+                <a href="assets/Diploma_Certificate.png" target="_blank" rel="noopener noreferrer">
+                  <img src="assets/Diploma_Certificate.png"
+                    alt="University of Moratuwa Diploma in Information Technology certificate">
+                  <span>View full certificate ↗</span>
+                </a>
+              </div>
+
+              <li>
+                <span class="cert-check">↗</span>
+                <div>
+                  <strong>CS50’s Introduction to Computer Science</strong>
+                  <small>Harvard University · Ongoing, 2026</small>
+                </div>
+              </li>
+
+              <li>
+                <span class="cert-check">↗</span>
+                <div>
+                  <strong>Java (Basic)</strong>
+                  <small>HackerRank · Verified skill</small>
+                </div>
+              </li>
+
+              <li>
+                <span class="cert-check">↗</span>
+                <div>
+                  <strong>CSS (Basic)</strong>
+                  <small>HackerRank · Verified skill</small>
+                </div>
+              </li>
+
+            </ul>
+
+            <a class="text-link" href="https://www.hackerrank.com/profile/e2410866" target="_blank"
+              rel="noopener noreferrer">
+              HackerRank profile <span>↗</span>
+            </a>
+
+          </aside>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
+
+      <div class="contact-top">
+
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          LOOKING FOR A GENERAL IT INTERNSHIP
+        </p>
+
+        <span class="contact-index">LET’S CONNECT</span>
+
+      </div>
+
+      <h2 id="contact-title">
+        Let’s build<br>
+        <em>what’s next.</em>
+      </h2>
+
+      <div class="contact-bottom">
+
+        <div class="contact-copy">
+
+          <p>
+            I’m keen to gain industry experience, collaborate with
+            professionals, and contribute to real-world IT projects.
+          </p>
+
+          <a class="contact-button" href="mailto:mfhilma26@gmail.com?subject=IT%20Internship%20Opportunity">
+            EMAIL ME <span>↗</span>
+          </a>
+
+        </div>
+
+        <div class="contact-details">
+
+          <a href="mailto:mfhilma26@gmail.com">
+            <span>EMAIL</span>
+            mfhilma26@gmail.com
+            <b>↗</b>
+          </a>
+
+          <a href="tel:+94770199945">
+            <span>PHONE</span>
+            +94 77 019 9945
+            <b>↗</b>
+          </a>
+
+          <p>
+            <span>LOCATION</span>
+            Badulla, Sri Lanka
+          </p>
+
+          <div class="contact-socials">
+
+            <a href="https://github.com/HilmaMF" target="_blank" rel="noopener noreferrer">
+              GITHUB ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/hilma-faizer" target="_blank" rel="noopener noreferrer">
+              LINKEDIN ↗
+            </a>
+
+            <a href="https://www.hackerrank.com/profile/e2410866" target="_blank" rel="noopener noreferrer">
+              HACKERRANK ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <a class="wordmark" href="#top" aria-label="Back to top">
+      MFH<span>.</span>
+    </a>
+
+    <p>
+      MADE WITH CARE
+      <span>✳</span>
+      © <span id="year">2026</span>
+      MOHAMED FAIZER HILMA
+    </p>
+
+    <a class="back-top" href="#top">BACK TO TOP ↑</a>
+
+  </footer>
+
+</body>
+
+</html>
