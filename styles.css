@@ -2146,3 +2146,296 @@ h2 {
 .education-certificate a:hover span {
   text-decoration: underline;
 }
+
+/* =========================================
+   READABILITY FIX: links, buttons, small text
+========================================= */
+
+/* Navigation */
+.site-nav a {
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+
+.site-nav a span {
+  font-size: 11px;
+}
+
+/* Header note */
+.header-note {
+  font-size: 12px;
+}
+
+/* Hero links (GitHub, LinkedIn, etc.) */
+.hero-links a {
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: var(--muted-strong);
+}
+
+/* Download CV button */
+.download-button {
+  min-height: 52px;
+  padding: 0 20px;
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+
+.download-button>span:last-child {
+  font-size: 18px;
+}
+
+.download-state {
+  font-size: 11px;
+}
+
+.cv-note {
+  font-size: 12px;
+  max-width: 420px;
+}
+
+.cv-note code {
+  font-size: 11px;
+}
+
+/* Project cards */
+.project-card-top {
+  font-size: 11px;
+}
+
+.project-summary {
+  font-size: 14px;
+}
+
+.tag-row span {
+  font-size: 11px;
+  padding: 7px 11px;
+}
+
+.project-tool-note,
+.project-card-status {
+  font-size: 10px;
+}
+
+.project-link {
+  font-size: 12px;
+  letter-spacing: .05em;
+}
+
+.project-link span {
+  font-size: 15px;
+}
+
+.project-image-arrow {
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+}
+
+/* Section text */
+.eyebrow {
+  font-size: 11px;
+}
+
+.section-note {
+  font-size: 14px;
+}
+
+.research-note p {
+  font-size: 13px;
+}
+
+/* About */
+.about-body {
+  font-size: 15px;
+}
+
+.objective>span {
+  font-size: 11px;
+}
+
+.objective p {
+  font-size: 14px;
+}
+
+.text-link {
+  font-size: 14px;
+}
+
+/* Skills */
+.skill-number {
+  font-size: 11px;
+}
+
+.skill-group h3 {
+  font-size: 18px;
+}
+
+/* Education & certifications */
+.edu-date,
+.edu-status {
+  font-size: 11px;
+}
+
+.education-item h3 {
+  font-size: 17px;
+}
+
+.education-item p {
+  font-size: 13px;
+}
+
+.certifications strong {
+  font-size: 13px;
+}
+
+.certifications small {
+  font-size: 11px;
+}
+
+.certifications .text-link {
+  font-size: 12px;
+}
+
+.certificate-label,
+.education-certificate a span {
+  font-size: 12px;
+}
+
+/* Contact */
+.contact-index {
+  font-size: 11px;
+}
+
+.contact-bottom p {
+  font-size: 15px;
+}
+
+.contact-button {
+  font-size: 13px;
+  padding: 19px 24px;
+}
+
+.contact-details>a,
+.contact-details>p {
+  font-size: 14px;
+}
+
+.contact-details>a span,
+.contact-details>p span {
+  font-size: 11px;
+}
+
+.contact-socials a {
+  font-size: 12px;
+  color: var(--muted-strong);
+}
+
+/* Footer */
+.site-footer p,
+.back-top {
+  font-size: 11px;
+}
+
+/* Hero index line */
+.hero-index {
+  font-size: 10px;
+}
+
+/* Better contrast for faint text */
+:root {
+  --muted: #b8c1d1;
+  --quiet: #aab5c8;
+  --faint: #9aa6bb;
+}
+
+:root[data-theme="light"] {
+  --muted: #4a566b;
+  --quiet: #566379;
+  --faint: #667286;
+}
+
+/* Mobile: keep sizes readable */
+@media (max-width: 640px) {
+  .site-nav a {
+    font-size: 15px;
+  }
+
+  .hero-links a {
+    font-size: 12px;
+  }
+
+  .project-summary {
+    font-size: 14px;
+  }
+
+  .tag-row span {
+    font-size: 11px;
+  }
+
+  .project-link {
+    font-size: 12px;
+  }
+
+  .site-footer p,
+  .back-top {
+    font-size: 10px;
+  }
+
+  .contact-details>a,
+  .contact-details>p {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE HEADER ORDER FIX
+========================================= */
+@media (max-width: 760px) {
+
+  .wordmark {
+    order: 1;
+    margin-right: auto;
+  }
+
+  .header-actions {
+    order: 2;
+    margin-left: 0;
+    gap: 0;
+  }
+
+  .menu-toggle {
+    order: 3;
+    margin-left: 10px;
+  }
+
+  /* nav is absolutely positioned, so order doesn't affect it */
+  .site-nav {
+    order: 4;
+  }
+}
+
+.hero-profile-panel .profile-panel-heading {
+  font-size: 12px;
+}
+
+.hero-profile-panel .profile-number {
+  font-size: 12px;
+}
+
+.hero-profile-panel .profile-label {
+  font-size: 11px;
+}
+
+.hero-profile-panel .profile-detail h3 {
+  font-size: clamp(17px, 1.6vw, 20px);
+}
+
+.hero-profile-panel .profile-panel-footer {
+  font-size: 11px;
+}
+
+/* Image fallback text */
+.image-fallback-copy {
+  font-size: 11px;
+}
