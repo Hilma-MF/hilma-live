@@ -2728,3 +2728,34 @@ h2 {
     max-width: 170px;
   }
 }
+
+/* =========================================
+   MOBILE FOOTER FIX
+========================================= */
+@media (max-width: 640px) {
+  .site-footer {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px 6vw;
+    text-align: center;
+  }
+
+  .site-footer .wordmark {
+    order: 1;
+    font-size: 22px;
+  }
+
+  .site-footer p {
+    order: 2;
+    max-width: 100%;
+    line-height: 1.8;
+    font-size: 11px;
+  }
+
+  .site-footer .back-top {
+    order: 3;
+    font-size: 12px;
+  }
+}
